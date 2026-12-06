@@ -1,0 +1,20 @@
+// Explicit list of files published to GitHub Pages.
+export const siteFiles = [
+  '.nojekyll',
+  'LICENSE',
+  'index.html',
+  'css/styles.css',
+  'js/app.js',
+  'js/compositions.js',
+  'js/renderer.js',
+  'js/rng.js',
+  'js/session.js',
+  'js/shuffle.js',
+  'js/storage.js',
+  'manifest.webmanifest',
+  'sw.js',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png',
+];

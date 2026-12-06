@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #173a2b;
+  background: #eaf4e9;
+  font-size: 100%;
+  --ink: #173a2b;
+  --primary: #265f45;
+  --line: #779786;
+  --surface: #fbfdf8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+
+.page {
+  width: min(100% - 1.5rem, 42rem);
+  margin-inline: auto;
+  padding-block: 1.25rem 2rem;
+}
+
+header { text-align: center; margin-bottom: 1.25rem; }
+h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.75rem); line-height: 1.1; }
+p { margin: .5rem 0 0; line-height: 1.45; }
+header p { font-size: clamp(1rem, 3.5vw, 1.2rem); }
+
+.exercise, .progress-panel, .settings {
+  background: var(--surface);
+  border: 1px solid #b7cfbf;
+  border-radius: 1.25rem;
+  padding: clamp(.85rem, 3.5vw, 1.5rem);
+}
+
+.setup, .actions, .progress-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { margin: 0 auto .35rem; padding: 0; font-weight: 720; }
+.stepper, .chamber-options { display: flex; align-items: center; gap: .35rem; }
+.stepper span { min-inline-size: 2ch; text-align: center; font-size: 1.4rem; font-weight: 800; }
+
+button, select, input, summary { font: inherit; }
+button, select, input[type="number"], .chamber-options span {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--ink);
+  background: #fff;
+  padding: .45rem .7rem;
+}
+
+button { font-weight: 700; min-width: 44px; cursor: pointer; }
+button:disabled, button[aria-disabled="true"] { opacity: .63; cursor: default; }
+button:not(:disabled, [aria-disabled="true"]):hover { filter: brightness(.93); }
+button[aria-pressed="true"], .chamber-options input:checked + span {
+  background: #d3ebda;
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+:focus-visible, .chamber-options input:focus-visible + span {
+  outline: 3px solid #805009;
+  outline-offset: 3px;
+}
+
+.chamber-options label { position: relative; }
+.chamber-options input, .visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.chamber-options span {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 650;
+}
+.chamber-options input:disabled + span { opacity: .65; cursor: default; }
+.stepper button { font-size: 1.35rem; line-height: 1; }
+
+.box-area { margin: 1.2rem auto .5rem; padding: .25rem .4rem; }
+#box { display: block; width: 100%; max-height: 15rem; overflow: visible; }
+.equation {
+  margin: .4rem 0 .85rem;
+  text-align: center;
+  font-size: clamp(1.7rem, 7vw, 3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.primary {
+  display: block;
+  width: min(100%, 22rem);
+  min-height: 3.5rem;
+  margin-inline: auto;
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  font-size: 1.5rem;
+  box-shadow: 0 3px 0 #17432e;
+}
+.actions { gap: .5rem; margin-top: 1rem; }
+.actions button { flex: 1 1 13rem; }
+
+.progress-panel, .settings { margin-top: 1rem; }
+.progress-title { justify-content: space-between; margin-bottom: .6rem; }
+.progress-title strong { font-size: 1.25rem; }
+progress { display: block; width: 100%; height: 1rem; margin-top: .35rem; accent-color: var(--primary); }
+#complete { background: #f9edbc; border-radius: .65rem; padding: .65rem; font-weight: 700; }
+summary { display: list-item; min-height: 44px; padding-block: .6rem; font-weight: 700; cursor: pointer; }
+#rng-form { display: grid; gap: .5rem; justify-items: start; margin-top: .75rem; }
+#rng-form select, #rng-form input { max-width: 100%; }
+#seed-field { display: grid; gap: .4rem; }
+
+@media (min-width: 36rem) {
+  .page { padding-top: 2.25rem; }
+  .setup { gap: 1.75rem; }
+}
+
+@media (forced-colors: active) {
+  .chamber-options input:checked + span, button[aria-pressed="true"] { border: 3px solid Highlight; }
+  #box { forced-color-adjust: none; }
+}

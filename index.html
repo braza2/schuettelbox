@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf4e9">
+  <meta name="description" content="Zahlen zerlegen mit der digitalen Schüttelbox.">
+  <title>Schüttelbox</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Schüttelbox</h1>
+      <p>Zähle die Kugeln. Schreib die Aufgabe ins Heft.</p>
+    </header>
+
+    <section class="exercise" aria-label="Zahlen zerlegen">
+      <div class="setup">
+        <fieldset>
+          <legend>Kugeln</legend>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="Eine Kugel weniger">−</button>
+            <span id="ball-count">10</span>
+            <button type="button" id="plus" aria-label="Eine Kugel mehr">+</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Kammern</legend>
+          <div class="chamber-options">
+            <label><input type="radio" name="chambers" value="2" checked> <span>2 Kammern</span></label>
+            <label><input type="radio" name="chambers" value="3"> <span>3 Kammern</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="box-area">
+        <svg id="box" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="box-title box-description">
+          <title id="box-title">Schüttelbox</title>
+          <desc id="box-description"></desc>
+          <defs>
+            <linearGradient id="housing" x2="0" y2="1">
+              <stop stop-color="#55a67b"/>
+              <stop offset="1" stop-color="#276447"/>
+            </linearGradient>
+            <linearGradient id="well" x2="0" y2="1">
+              <stop stop-color="#d7eedf"/>
+              <stop offset="1" stop-color="#a8d7b8"/>
+            </linearGradient>
+            <linearGradient id="cover-gradient" x2="0" y2="1">
+              <stop stop-color="#438663"/>
+              <stop offset="1" stop-color="#2c5e47"/>
+            </linearGradient>
+            <radialGradient id="ball" cx="33%" cy="28%" r="74%">
+              <stop stop-color="#fff5a2"/>
+              <stop offset=".58" stop-color="#ffdc49"/>
+              <stop offset="1" stop-color="#d89610"/>
+            </radialGradient>
+          </defs>
+          <g id="box-contents" aria-hidden="true"></g>
+        </svg>
+      </div>
+
+      <p id="equation" class="equation"></p>
+      <button type="button" id="shake" class="primary"><span aria-hidden="true">↔</span> Schütteln!</button>
+
+      <div class="actions">
+        <button type="button" id="cover" aria-pressed="false">Letzte Kammer abdecken</button>
+        <button type="button" id="solution" aria-controls="equation">Lösung zeigen</button>
+      </div>
+    </section>
+
+    <section class="progress-panel" aria-label="Fortschritt">
+      <div class="progress-title">
+        <strong id="round"></strong>
+        <button type="button" id="restart">Neu starten</button>
+      </div>
+      <label id="shown" for="progress"></label>
+      <progress id="progress"></progress>
+      <p id="remaining"></p>
+      <p id="complete" hidden>Du hast alle Zerlegungen gesehen! Schüttle für die nächste Runde.</p>
+    </section>
+
+    <details class="settings">
+      <summary>Für Erwachsene</summary>
+      <p>Jede geordnete Zerlegung erscheint einmal pro Runde. Der Balken zeigt, wie viele Zerlegungen schon zu sehen waren.</p>
+      <form id="rng-form">
+        <label for="rng-mode">Zufallsmodus</label>
+        <select id="rng-mode">
+          <option value="random">Zufällig</option>
+          <option value="seeded">Wiederholbar mit Startzahl</option>
+        </select>
+        <div id="seed-field" hidden>
+          <label for="seed">Startzahl (0 bis 4294967295)</label>
+          <input id="seed" type="number" inputmode="numeric" min="0" max="4294967295" step="1" value="0" required disabled>
+        </div>
+        <button type="submit" id="apply-rng">Zufallsmodus übernehmen</button>
+      </form>
+      <p id="storage-note" hidden>Dieses Gerät speichert die Runde gerade nicht.</p>
+    </details>
+
+    <noscript><p>Aktiviere JavaScript, um die Schüttelbox zu benutzen.</p></noscript>
+    <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
+  </main>
+</body>
+</html>
