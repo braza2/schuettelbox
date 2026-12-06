@@ -1,6 +1,6 @@
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `schuettelbox:${SCOPE}:`;
-const CACHE = `${CACHE_PREFIX}v1`;
+const CACHE = `${CACHE_PREFIX}v3`;
 const SHELL = [
   "./index.html",
   "./css/styles.css",

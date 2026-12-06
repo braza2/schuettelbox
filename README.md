@@ -6,7 +6,7 @@ Die Anwendung läuft vollständig im Browser. Sie benötigt weder ein Konto noch
 
 ## Bedienung
 
-- Standardmäßig beginnt eine Runde mit zehn Kugeln und zwei Kammern. Mit **−** und **+** sind ein bis zehn Kugeln möglich. **2 Kammern** und **3 Kammern** bestimmen die Anzahl der Summanden. Eine Änderung beginnt bei Runde 1.
+- Standardmäßig beginnt eine Runde mit zehn Kugeln und zwei Kammern. Mit **−** und **+** sind ein bis zwanzig Kugeln möglich. **2 Kammern** und **3 Kammern** bestimmen die Anzahl der Summanden. Eine Änderung beginnt bei Runde 1.
 - **Schütteln!** zeigt nach einer kurzen Bewegung die nächste Zerlegung. Mit der Systemeinstellung für reduzierte Bewegung erscheint sie sofort.
 - **Letzte Kammer abdecken** verdeckt die letzte Teilmenge. **Lösung zeigen** füllt die Gleichung aus und die Abdeckung bleibt aktiv. **Lösung verbergen** setzt die Fragezeichen zurück. Beides lässt die Runde unverändert.
 - **Gezeigt** zählt die bereits angezeigten Zerlegungen einschließlich der ersten. **Noch übrig** zählt die ausstehenden Zerlegungen. Der Fortschritt erfasst die Anzeige der Aufgaben. Das Kind schreibt und kontrolliert die Rechnungen im Heft.
@@ -32,7 +32,7 @@ npx playwright install --with-deps chromium --only-shell
 npm run test:browser
 ```
 
-Playwright installiert Chromium und die nötigen Linux-Bibliotheken. Sind die Systembibliotheken bereits vorhanden, genügt `npx playwright install chromium --only-shell`. Die Tests starten ihren eigenen lokalen Server. Sie prüfen Desktop- und mobile Chromium-Ansichten, Beispielrunden, Neuladen, reduzierte Bewegung, schnelle Klickfolgen, alle 350 unterstützten Tupel und Offline-Betrieb unter dem Projektpfad. Screenshots und Fehlerartefakte landen in `test-results/`.
+Playwright installiert Chromium und die nötigen Linux-Bibliotheken. Sind die Systembibliotheken bereits vorhanden, genügt `npx playwright install chromium --only-shell`. Die Tests starten ihren eigenen lokalen Server. Sie prüfen Desktop- und mobile Chromium-Ansichten, Beispielrunden, Neuladen, reduzierte Bewegung, schnelle Klickfolgen, alle 2.000 unterstützten Tupel und Offline-Betrieb unter dem Projektpfad. Screenshots und Fehlerartefakte landen in `test-results/`.
 
 ## GitHub Pages
 
@@ -62,6 +62,8 @@ Für `n` Kugeln und `k` Kammern ist der Ergebnisraum die Menge der geordneten Tu
 | 10 | 2 | 11 |
 | 5 | 3 | 21 |
 | 10 | 3 | 66 |
+| 20 | 2 | 21 |
+| 20 | 3 | 231 |
 
 Der Zufallsgenerator mischt zu Beginn jeder Runde alle Tupel mit Fisher–Yates. Anschließend zeigt die App die Tupel der Reihe nach. Jede geordnete Zerlegung kommt so genau einmal pro vollständiger Runde vor. Zum Beispiel erscheinen sowohl `(3, 7)` als auch `(7, 3)`.
 

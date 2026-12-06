@@ -1,5 +1,7 @@
+export const MAX_BALLS = 20;
+
 export function isConfiguration(n, k) {
-  return Number.isInteger(n) && n >= 1 && n <= 10 && (k === 2 || k === 3);
+  return Number.isInteger(n) && n >= 1 && n <= MAX_BALLS && (k === 2 || k === 3);
 }
 
 export function compositions(n, k) {

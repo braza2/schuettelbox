@@ -6,8 +6,8 @@ import { deserializeSession, loadSession, saveSession, serializeSession } from '
 const initial = () => startSession({ n: 3, k: 3, cover: true, rng: { mode: 'seeded', seed: 123 } });
 
 test('serialization preserves the current result and the exact future stream', () => {
-  let session = initial();
-  for (let i = 0; i < 16; i += 1) session = advanceSession(session);
+  let session = startSession({ n: 20, k: 3, cover: true, rng: { mode: 'seeded', seed: 123 } });
+  for (let i = 0; i < 226; i += 1) session = advanceSession(session);
   let restored = deserializeSession(serializeSession(session));
   for (let i = 0; i < 50; i += 1) {
     assert.deepEqual(restored, session);
@@ -21,7 +21,7 @@ test('invalid and outdated records are ignored', () => {
   const session = initial();
   for (const item of invalid) assert.equal(deserializeSession(item), null);
   const altered = [
-    { n: 11 },
+    { n: 21 },
     { k: 4 },
     { cover: 'true' },
     { position: -1 },

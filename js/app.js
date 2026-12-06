@@ -1,3 +1,4 @@
+import { isConfiguration, MAX_BALLS } from './compositions.js';
 import { renderBox } from './renderer.js';
 import { isUint32 } from './rng.js';
 import { advanceSession, changeConfiguration, currentTuple, restartSession, startSession } from './session.js';
@@ -24,7 +25,7 @@ function renderEquation() {
 
 function renderControls() {
   ui.minus.disabled = session.n === 1 || shaking;
-  ui.plus.disabled = session.n === 10 || shaking;
+  ui.plus.disabled = session.n === MAX_BALLS || shaking;
   ui.restart.disabled = shaking;
   ui['apply-rng'].disabled = shaking;
   ui.shake.setAttribute('aria-disabled', String(shaking));
@@ -65,7 +66,7 @@ function show(next) {
 }
 
 function change(n, k) {
-  if (shaking || n < 1 || n > 10) return;
+  if (shaking || !isConfiguration(n, k)) return;
   const next = changeConfiguration(session, n, k);
   if (next !== session) show(next);
 }

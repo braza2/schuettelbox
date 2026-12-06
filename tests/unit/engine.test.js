@@ -7,7 +7,7 @@ import {
   advanceSession, changeConfiguration, currentTuple, restartSession, startSession,
 } from '../../js/session.js';
 
-for (let n = 1; n <= 10; n += 1) {
+for (let n = 1; n <= 20; n += 1) {
   for (const k of [2, 3]) {
     const total = k === 2 ? n + 1 : (n + 1) * (n + 2) / 2;
     test(`ordered composition coverage for ${n} balls and ${k} chambers`, () => {
@@ -48,7 +48,7 @@ for (let n = 1; n <= 10; n += 1) {
 }
 
 test('invalid configurations are rejected', () => {
-  for (const params of [[0, 2], [11, 3], [3, 1], [1.5, 2], ['2', 2]]) {
+  for (const params of [[0, 2], [21, 3], [3, 1], [1.5, 2], ['2', 2]]) {
     assert.throws(() => compositions(...params), RangeError);
   }
 });

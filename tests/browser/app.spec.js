@@ -17,10 +17,21 @@ test('controls, round completion and persistence work on the project subpath', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
   await expect(equation(page)).toHaveText('10 = ? + ?');
   await expect(shown(page)).toHaveText('Gezeigt: 1 von 11');
-  await expect(page.getByRole('button', { name: 'Eine Kugel mehr' })).toBeDisabled();
+  const plus = page.getByRole('button', { name: 'Eine Kugel mehr' });
+  for (let index = 0; index < 10; index += 1) await plus.click();
+  await expect(plus).toBeDisabled();
+  await expect(equation(page)).toHaveText('20 = ? + ?');
+  await expect(shown(page)).toHaveText('Gezeigt: 1 von 21');
+  await page.getByText('3 Kammern', { exact: true }).click();
+  await expect(shown(page)).toHaveText('Gezeigt: 1 von 231');
+  await shake(page).click();
+  await page.reload();
+  await expect(equation(page)).toHaveText('20 = ? + ? + ?');
+  await expect(shown(page)).toHaveText('Gezeigt: 2 von 231');
+  await page.getByText('2 Kammern', { exact: true }).click();
 
   const minus = page.getByRole('button', { name: 'Eine Kugel weniger' });
-  for (let index = 0; index < 9; index += 1) await minus.click();
+  for (let index = 0; index < 19; index += 1) await minus.click();
   await expect(minus).toBeDisabled();
   await expect(shown(page)).toHaveText('Gezeigt: 1 von 2');
 
@@ -43,6 +54,7 @@ test('controls, round completion and persistence work on the project subpath', a
 
   await shake(page).focus();
   await page.keyboard.press('Space');
+  expect(await page.locator('#box').evaluate((box) => box.getAnimations().length)).toBe(0);
   await expect(shown(page)).toHaveText('Gezeigt: 2 von 3');
   await expect(shake(page)).toBeFocused();
   await reveal.click();
@@ -114,7 +126,7 @@ test('every tuple renders distinct balls within each chamber', async ({ page }, 
     const description = svg.querySelector('#box-description');
     let count = 0;
     const attr = (node, name) => Number(node.getAttribute(name));
-    for (let n = 1; n <= 10; n += 1) {
+    for (let n = 1; n <= 20; n += 1) {
       for (const k of [2, 3]) {
         for (const tuple of compositions(n, k)) {
           renderBox(svg, contents, description, tuple, false);
@@ -148,11 +160,14 @@ test('every tuple renders distinct balls within each chamber', async ({ page }, 
     }
     return count;
   });
-  expect(tested).toBe(350);
+  expect(tested).toBe(2000);
+
+  const plus = page.getByRole('button', { name: 'Eine Kugel mehr' });
+  for (let index = 0; index < 10; index += 1) await plus.click();
 
   for (const [tuple, covered, screenshot] of [
-    [[10, 0], false, 'two-chambers-ten-balls.png'],
-    [[0, 10, 0], true, 'three-chambers-covered.png'],
+    [[20, 0], false, 'two-chambers-twenty-balls.png'],
+    [[0, 20, 0], true, 'three-chambers-covered.png'],
   ]) {
     if (tuple.length === 3) await page.getByText('3 Kammern', { exact: true }).click();
     if (covered) await page.getByRole('button', { name: 'Letzte Kammer abdecken' }).click();
